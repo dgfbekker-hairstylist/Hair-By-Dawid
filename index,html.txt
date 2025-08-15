@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hair by Dawid • Techno Park, Cape Town</title>
+  <meta name="description" content="Hair by Dawid — specialist stylist in Techno Park, Cape Town. Cuts, colour, treatments, extensions. Book via WhatsApp 0840996783." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --card: #141416;
+      --muted: #a8a8ae;
+      --text: #f5f5f7;
+      --brand: #9b87f5; /* soft lavender */
+      --accent: #2dd4bf; /* teal */
+      --ring: rgba(155,135,245,.5);
+    }
+    *{box-sizing:border-box}
+    html, body {margin:0; padding:0; background:var(--bg); color:var(--text); font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; scroll-behavior:smooth}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; height:auto; display:block}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px); background:rgba(15,15,16,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand .logo{width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg, var(--brand), var(--accent)); display:grid; place-items:center; font-weight:700}
+    .brand .name{font-weight:600; letter-spacing:.5px}
+    .nav a{opacity:.9}
+    .nav ul{list-style:none; display:flex; gap:18px; margin:0; padding:0}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:14px; background:linear-gradient(135deg, var(--brand), var(--accent)); color:#0b0b0c; font-weight:600; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 24px rgba(0,0,0,.25)}
+    .btn.secondary{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.12)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Hero */
+    .hero{position:relative; padding:80px 0 60px; overflow:hidden}
+    .hero:before{content:""; position:absolute; inset:-20%; background:radial-gradient(800px 400px at 10% -10%, rgba(155,135,245,.25), transparent 60%), radial-gradient(900px 500px at 110% -20%, rgba(45,212,191,.18), transparent 55%)}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.05; margin:6px 0 14px}
+    .lead{color:var(--muted); font-size:clamp(14px, 2.2vw, 18px)}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 12px 30px rgba(0,0,0,.35)}
+    .hero-img{border-radius:18px; aspect-ratio:4/3; object-fit:cover}
+    .cta-row{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+
+    /* Sections */
+    section{padding:70px 0}
+    .section-title{font-size:28px; margin:0 0 10px; letter-spacing:.4px}
+    .section-sub{color:var(--muted); margin:0 0 26px}
+
+    /* About */
+    .about{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:22px; padding:22px}
+
+    /* Services grid */
+    .grid{display:grid; gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3, 1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2, 1fr)}
+    @media (max-width: 900px){.hero-grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width: 640px){.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+
+    .service{padding:18px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.06)}
+    .service h4{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .price{margin-left:auto; font-weight:600}
+    .row{display:flex; align-items:center; justify-content:space-between; gap:14px}
+
+    /* Promo marquee */
+    .marquee{overflow:hidden; white-space:nowrap; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:linear-gradient(90deg, rgba(155,135,245,.12), rgba(45,212,191,.12)); padding:10px 0}
+    .marquee span{display:inline-block; padding:0 28px}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+    .gallery img{border-radius:16px; aspect-ratio:1/1; object-fit:cover; background:#222}
+    @media (max-width: 900px){.gallery{grid-template-columns:repeat(2, 1fr)}}
+    @media (max-width: 520px){.gallery{grid-template-columns:1fr}}
+
+    /* Contact */
+    .contact-card{display:grid; grid-template-columns:1.1fr .9fr; gap:18px}
+    @media (max-width: 900px){.contact-card{grid-template-columns:1fr}}
+
+    footer{padding:44px 0 60px; color:var(--muted)}
+    .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; padding:8px 12px; border:1px solid rgba(255,255,255,.12); border-radius:999px}
+    .divider{height:1px; background:rgba(255,255,255,.06); margin:28px 0}
+    .chip{display:inline-flex; align-items:center; gap:6px; padding:8px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); font-size:12px}
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Hair by Dawid home">
+        <!-- Replace the gradient box with your real logo image: <img src="/path/to/logo.png" alt="Hair by Dawid" class="logo"/> -->
+        <div class="logo">HD</div>
+        <div class="name">Hair by Dawid</div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#promos">Promos</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="https://wa.me/27840996783" target="_blank" rel="noopener">Book on WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Techno Park • Cape Town</div>
+        <h1>Healthy hair. Beautiful colour. Effortless styling.</h1>
+        <p class="lead">I’m Dawid Bekker — a rent‑a‑chair stylist based in Techno Park, Cape Town. Precision colour, extensions, Brazilian/keratin treatments, and flawless finishes. WhatsApp to book: <strong>084 099 6783</strong>.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/27840996783" target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="btn secondary" href="https://instagram.com/hairbydawid" target="_blank" rel="noopener">View Instagram</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <!-- Replace with a hero image of your work -->
+        <img class="hero-img" src="https://images.unsplash.com/photo-1504704911898-68304a7d2807?q=80&w=1600&auto=format&fit=crop" alt="Salon work example" />
+      </div>
+    </div>
+  </main>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container about">
+      <div class="card">
+        <h2 class="section-title">About Hair by Dawid</h2>
+        <p class="section-sub">Client-first, result-driven hair care in the heart of Techno Park.</p>
+        <p>I offer a full menu from precision cutting and colouring to invisible extensions, Brazilian/keratin smoothing and special-occasion styling. I focus on hair health and long-term maintenance plans tailored to your lifestyle and budget.</p>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="chip">WhatsApp: 084 099 6783</div>
+          <div class="chip">Instagram: @hairbydawid</div>
+          <div class="chip">Location: Techno Park, Cape Town</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Why clients choose me</h3>
+        <ul style="margin:0; padding-left:18px; line-height:1.9">
+          <li>Honest consultations and clear pricing</li>
+          <li>Healthy-hair approach: bond care, scalp care, maintenance</li>
+          <li>Private, relaxed environment with attention to detail</li>
+          <li>WhatsApp bookings & reminders</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Pricing -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services & Pricing</h2>
+      <p class="section-sub">Transparent menu. Final quotes after consultation.</p>
+      <div class="grid cols-3">
+        <div class="service">
+          <h4 class="row"><span>Cut & Blowdry</span><span class="price">from R350</span></h4>
+          <p class="muted">Ladies/Gents cutting, bespoke finish.</p>
+        </div>
+        <div class="service">
+          <h4 class="row"><span>Colour / Tint</span><span class="price">from R650</span></h4>
+          <p class="muted">Single process or regrowth with bond care.</p>
+        </div>
+        <div class="service">
+          <h4 class="row"><span>Highlights / Balayage</span><span class="price">POA</span></h4>
+          <p class="muted">Half/Full head, toner excluded unless stated.</p>
+        </div>
+        <div class="service">
+          <h4 class="row"><span>Keratin / Brazilian</span><span class="price">R1200–R1500</span></h4>
+          <p class="muted">Short–Medium: R1200 • Long–XL: R1500.</p>
+        </div>
+        <div class="service">
+          <h4 class="row"><span>Invisible Extensions</span><span class="price">POA</span></h4>
+          <p class="muted">EasiHair Pro installation, maintenance & removal.</p>
+        </div>
+        <div class="service">
+          <h4 class="row"><span>Treatments</span><span class="price">from R250</span></h4>
+          <p class="muted">Deep conditioning, bond rebuilders, scalp care.</p>
+        </div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="cta-row">
+        <a class="btn" href="https://wa.me/27840996783" target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+        <a class="btn secondary" href="#promos">View current promos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotions -->
+  <section id="promos">
+    <div class="container">
+      <h2 class="section-title">Monthly Promotions</h2>
+      <p class="section-sub">Updated regularly. Mention the promo when booking.</p>
+
+      <!-- Scrolling marquee with highlights -->
+      <div class="marquee" aria-hidden="true">
+        <span>August: Deep Conditioning + Blowdry — <strong>R350</strong></span>
+        <span>September: Half‑Head Highlights — <strong>Excl. Toner</strong></span>
+        <span>October: Keratin/Brazilian — <strong>R1200 short‑med • R1500 long‑XL</strong></span>
+        <span>November: Matric Dance Styling + Ladies Night Class (with MUK) — <strong>Specials</strong></span>
+        <span>December: <strong>TBA</strong></span>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="grid cols-2">
+        <div class="service">
+          <h4>August — Deep Conditioning + Blowdry</h4>
+          <p class="muted">Intense moisture + shine finish. Perfect winter refresh.</p>
+          <div class="row"><span class="muted">Valid through 31 Aug 2025</span><span class="price">R350</span></div>
+        </div>
+        <div class="service">
+          <h4>September — Half‑Head Highlights</h4>
+          <p class="muted">Brighten your look for spring. (Toner excluded.)</p>
+          <div class="row"><span class="muted">1–30 Sep 2025</span><span class="price">POA</span></div>
+        </div>
+        <div class="service">
+          <h4>October — Keratin/Brazilian</h4>
+          <p class="muted">Frizz control and smooth finish for months.</p>
+          <div class="row"><span class="muted">1–31 Oct 2025</span><span class="price">R1200 / R1500</span></div>
+        </div>
+        <div class="service">
+          <h4>November — Matric Dance & Ladies Night</h4>
+          <p class="muted">Formal styling specials + a fun styling class (with potential MUK support).</p>
+          <div class="row"><span class="muted">1–30 Nov 2025</span><span class="price">Specials</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery (replace with your own images) -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Recent Work</h2>
+      <p class="section-sub">Swap these placeholders with your photos or embed Instagram.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop" alt="Hair look 1"/>
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop" alt="Hair look 2"/>
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop" alt="Hair look 3"/>
+        <img src="https://images.unsplash.com/photo-1512203492609-8f5f4a3d8d56?q=80&w=1200&auto=format&fit=crop" alt="Hair look 4"/>
+        <img src="https://images.unsplash.com/photo-1509967419530-da38b4704bc6?q=80&w=1200&auto=format&fit=crop" alt="Hair look 5"/>
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1200&auto=format&fit=crop" alt="Hair look 6"/>
+      </div>
+      <div class="cta-row" style="margin-top:18px">
+        <a class="btn secondary" href="https://instagram.com/hairbydawid" target="_blank" rel="noopener">See more on Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact-card">
+      <div class="card">
+        <h2 class="section-title">Book / Contact</h2>
+        <p class="section-sub">Fastest reply on WhatsApp. I’m based in Techno Park, Cape Town.</p>
+
+        <div class="row" style="flex-wrap:wrap">
+          <a class="btn" href="https://wa.me/27840996783" target="_blank" rel="noopener" aria-label="WhatsApp Dawid">WhatsApp 084 099 6783</a>
+          <a class="btn secondary" href="mailto:booking@hairbydawid.co.za" aria-label="Email Dawid">Email</a>
+          <a class="btn secondary" href="https://instagram.com/hairbydawid" target="_blank" rel="noopener" aria-label="Instagram">@hairbydawid</a>
+        </div>
+
+        <div class="divider"></div>
+        <p class="muted" style="margin:0">Prefer a call? <strong>+27 84 099 6783</strong></p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Find me</h3>
+        <p class="muted">Techno Park, Stellenbosch / Cape Town area.</p>
+        <iframe title="Map to Techno Park" src="https://www.google.com/maps?q=Techno+Park,+Stellenbosch&output=embed" width="100%" height="260" style="border:0; border-radius:14px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p class="muted" style="font-size:12px; margin-top:8px">Exact address shared on confirmation for privacy.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row" style="flex-wrap:wrap">
+        <span>© <span id="year"></span> Hair by Dawid — Dawid Bekker</span>
+        <span class="muted">WhatsApp: 084 099 6783 • Instagram: @hairbydawid</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Auto year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: simple marquee animation
+    const marquee = document.querySelector('.marquee');
+    if (marquee) {
+      let speed = 60; // lower is faster
+      let offset = 0;
+      function step(){
+        offset = (offset + 1) % marquee.scrollWidth;
+        marquee.scrollLeft = offset;
+        requestAnimationFrame(step);
+      }
+      step();
+    }
+  </script>
+</body>
+</html>
